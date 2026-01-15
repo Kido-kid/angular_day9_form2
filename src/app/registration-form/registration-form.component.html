@@ -1,0 +1,90 @@
+
+<form [formGroup]="regForm" (ngSubmit)="onSubmit()" autocomplete="off">
+    <h2>Reactive Form with custom validators </h2>
+
+    <!-- First Name -->
+    <div>
+        <label for="name">First Name :</label>
+        <input type="text" formControlName="firstName" placeholder="Your Name" >
+        @if(regForm.get('firstName')?.errors && regForm.get('firstName')?.touched){
+            @if(regForm.get('firstName')?.errors?.['required']){
+                <small>First Name is required.</small>
+            }
+            @if(regForm.get('firstName')?.errors?.['minlength']){
+                <small> Minimum 2 characters</small>
+            }
+        }
+    </div>
+    <!-- Last Name -->
+    <div>
+        <label for="lastName">Last Name :</label>
+        <input type="text" formControlName="lastName" aria-placeholder="LastName" >
+        @if(regForm.get('lastName')?.errors && regForm.get('lastName')?.touched){
+            @if(regForm.get('lastName')?.errors?.['required']){
+                <small>Last Name is required</small>
+            }
+        }
+    </div>
+    <!-- Email --> 
+    <div> 
+        <label>Email :</label>
+        <input type="email" formControlName="email" placeholder="Example: abc@xyz.com"> 
+        @if (regForm.get('email')?.errors && regForm.get('email')?.touched) { 
+            @if (regForm.get('email')?.errors?.['required']) { 
+                <small>Email is required.</small> 
+            } @if (regForm.get('email')?.errors?.['email']) {
+                <small>Enter a valid email.</small> 
+                } } 
+    </div>
+    <!-- Password --> 
+    <div> 
+        <label>Password :</label> 
+        <input type="password" formControlName="password" placeholder="Use Strong one" autocomplete="new-password"> 
+        @if (regForm.get('password')?.errors && regForm.get('password')?.touched) { 
+            @if (regForm.get('password')?.errors?.['required']) { 
+                <small>Password is required.</small> 
+            } @if (regForm.get('password')?.errors?.['minlength']) { 
+                <small>Minimum 8 characters.</small> 
+            } } 
+    </div>
+    <!-- Address --> 
+    <div> 
+        <label>Address :</label> 
+        <textarea formControlName="address" placeholder="Your Address"></textarea> 
+        @if (regForm.get('address')?.errors && regForm.get('address')?.touched) { 
+            @if (regForm.get('address')?.errors?.['required']) { 
+                <small>Address is required.</small> 
+            } } 
+    </div>
+    <!-- City --> 
+    <div> 
+        <label>City :</label> 
+        <input type="text" formControlName="city" placeholder="City"> 
+        @if (regForm.get('city')?.errors && regForm.get('city')?.touched) { 
+            @if (regForm.get('city')?.errors?.['required']) { 
+                <small>City is required.</small> 
+            } }
+    </div>
+    <!-- State --> 
+     <div> 
+        <label>State :</label> 
+        <input type="text" formControlName="state" placeholder="State"  > 
+        @if (regForm.get('state')?.errors && regForm.get('state')?.touched) { 
+            @if (regForm.get('state')?.errors?.['required']) { 
+                <small>State is required.</small> 
+            } } 
+    </div>
+    <!-- Contact Number --> 
+    <div> <label>Contact Number :</label> 
+        <input type="text" formControlName="contactNumber" placeholder="10-digit number"> 
+        @if (regForm.get('contactNumber')?.errors && regForm.get('contactNumber')?.touched) { 
+            @if (regForm.get('contactNumber')?.errors?.['required']) { 
+                <small>Contact Number is required.</small> 
+            } @if (regForm.get('contactNumber')?.errors?.['pattern']) { 
+                <small>Must be 10 digits.</small> 
+            } } 
+    </div>
+
+    <!-- Submit --> 
+    <button type="submit" [disabled]="regForm.invalid">Register</button>
+</form>
